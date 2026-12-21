@@ -77,6 +77,15 @@ function clean(value: unknown) {
 	return typeof value === "string" ? value.trim().slice(0, 2000) : "";
 }
 
+function firstName(name: string) {
+	return name.split(" ").filter(Boolean)[0] || name;
+}
+
+function lastName(name: string) {
+	const parts = name.split(" ").filter(Boolean);
+	return parts.length > 1 ? parts.slice(1).join(" ") : "";
+}
+
 function requiredEnv(env: Env, key: keyof Env) {
 	const value = env[key];
 	return typeof value === "string" && value.length > 0 ? value : null;
@@ -115,15 +124,10 @@ async function createHubSpotContact(env: Env, lead: Required<LeadPayload>) {
 		body: JSON.stringify({
 			properties: {
 				email: lead.email,
-				firstname: lead.name,
+				firstname: firstName(lead.name),
+				lastname: lastName(lead.name),
 				phone: lead.phone,
 				lifecyclestage: "lead",
-				lead_type: lead.leadType,
-				property_market: lead.market,
-				property_budget: lead.budget,
-				property_type: lead.propertyType,
-				buying_selling_timeline: lead.timeline,
-				message: lead.message,
 			},
 		}),
 	});
