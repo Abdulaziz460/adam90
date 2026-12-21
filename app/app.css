@@ -6,6 +6,10 @@
 		"Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
+html {
+	scroll-behavior: smooth;
+}
+
 html,
 body {
 	@apply bg-white dark:bg-gray-950;
@@ -13,4 +17,12 @@ body {
 	@media (prefers-color-scheme: dark) {
 		color-scheme: dark;
 	}
+}
+
+.field-label {
+	@apply text-sm font-black text-black/70;
+}
+
+.field-input {
+	@apply mt-2 w-full rounded-2xl border border-black/10 bg-[#f7f3ec] px-4 py-3 text-base font-semibold text-black outline-none transition placeholder:text-black/35 focus:border-[#b8860b] focus:bg-white focus:ring-4 focus:ring-[#b8860b]/15;
 }
